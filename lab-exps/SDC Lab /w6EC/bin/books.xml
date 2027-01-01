@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bookstore SYSTEM "books.dtd">
+
+<bookstore>
+    <book>
+        <title>Java Programming</title>
+        <author>James Gosling</author>
+        <price>450</price>
+    </book>
+
+    <book>
+        <title>Python Basics</title>
+        <author>Guido Rossum</author>
+        <price>350</price>
+    </book>
+
+    <book>
+        <title>Web Development</title>
+        <author>Tim Berners-Lee</author>
+        <price>500</price>
+    </book>
+</bookstore>

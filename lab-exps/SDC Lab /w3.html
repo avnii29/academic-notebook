@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        input { display: block; margin: 10px 0; padding: 8px; }
+        button { background: black; color: white; padding: 8px; }
+        .page { display: none; }
+        #shop { display: block; }
+    </style>
+</head>
+<body>
+
+<h2>SHOP</h2>
+<button onclick="show('shop')">Catalog</button>
+<button onclick="show('register')">Register</button>
+<button onclick="show('login')">Login</button>
+
+<div id="shop" class="page">
+    <h2>Product Catalog</h2>
+    <p>T-Shirt - $20 <button onclick="add(20)">Add</button></p>
+    <p>Shoes - $50 <button onclick="add(50)">Add</button></p>
+    <h3>Cart Total: $<span id="total">0</span></h3>
+</div>
+
+<div id="register" class="page">
+    <h2>Register</h2>
+    <form onsubmit="return validateRegister()">
+        <input id="name" placeholder="Enter name">
+        <input id="email" placeholder="Enter email">
+        <input id="pass" type="password" placeholder="Enter password">
+        <input id="confirm" type="password" placeholder="Confirm password">
+        <button>Register</button>
+    </form>
+    <p id="msg"></p>
+</div>
+
+<div id="login" class="page">
+    <h2>Login</h2>
+    <form onsubmit="return validateLogin()">
+        <input id="lemail" placeholder="Enter email">
+        <input id="lpass" type="password" placeholder="Enter password">
+        <button>Login</button>
+    </form>
+    <p id="lmsg"></p>
+</div>
+
+<script>
+function show(id) {
+    document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+
+let total = 0;
+
+function add(price) {
+    total += price;
+    document.getElementById('total').innerHTML = total;
+}
+
+function validateRegister() {
+    let n = document.getElementById('name').value.trim();
+    let e = document.getElementById('email').value.trim();
+    let p = document.getElementById('pass').value;
+    let c = document.getElementById('confirm').value;
+    let m = document.getElementById('msg');
+
+    if (n == "" || e == "" || p == "" || c == "") {
+        m.innerHTML = "All fields are required";
+    } else if (!e.includes("@") || !e.includes(".")) {
+        m.innerHTML = "Enter a valid email";
+    } else if (p.length < 6) {
+        m.innerHTML = "Password must have 6 characters";
+    } else if (p != c) {
+        m.innerHTML = "Passwords do not match";
+    } else {
+        m.innerHTML = "Registration successful";
+    }
+
+    return false;
+}
+
+function validateLogin() {
+    let e = document.getElementById('lemail').value.trim();
+    let p = document.getElementById('lpass').value;
+    let m = document.getElementById('lmsg');
+
+    if (e == "" || p == "") {
+        m.innerHTML = "All fields are required";
+    } else if (!e.includes("@") || !e.includes(".")) {
+        m.innerHTML = "Enter a valid email";
+    } else {
+        m.innerHTML = "Login form validated";
+    }
+
+    return false;
+}
+</script>
+
+</body>
+</html>

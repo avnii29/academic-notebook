@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shopping Cart</title>
+
+<style>
+body { font-family: Arial; margin: 20px; }
+.box { display: flex; flex-wrap: wrap; gap: 15px; }
+.products { display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; }
+.item { border: 1px solid black; padding: 15px; }
+@media(max-width:600px) {
+    .products { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Registration</h2>
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<button onclick="register()">Register</button>
+
+<h2>Login</h2>
+<input id="user" placeholder="Email">
+<button onclick="login()">Login</button>
+
+<h2>Product Catalog</h2>
+
+<div class="products">
+    <div class="item">
+        <h3>Shirt - ₹500</h3>
+        <button onclick="add('Shirt',500)">Add to Cart</button>
+    </div>
+
+    <div class="item">
+        <h3>Shoes - ₹1000</h3>
+        <button onclick="add('Shoes',1000)">Add to Cart</button>
+    </div>
+</div>
+
+<h2>Shopping Cart</h2>
+<div id="cart"></div>
+<h3 id="total"></h3>
+
+<script>
+let items = [];
+let sum = 0;
+
+function register() {
+    alert("Registered: " + document.getElementById("name").value);
+}
+
+function login() {
+    alert("Welcome " + document.getElementById("user").value);
+}
+
+function add(name, price) {
+    items.push(name);
+    sum += price;
+    document.getElementById("cart").innerHTML += name + " - ₹" + price + "<br>";
+    document.getElementById("total").innerHTML = "Total: ₹" + sum;
+}
+</script>
+
+</body>
+</html>
