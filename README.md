@@ -1,6 +1,6 @@
 # Academic Notebook
 
-A collection of university coursework, lab experiments, and academic projects.
+A collection of coursework, lab experiments, and academic projects.
 
 This repository serves as a central place for my practical assignments, programs, and projects.
 
